@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CareerConnect - Register</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+        }
+
+        .container {
+            background: white;
+            padding: 35px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin: 10px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        .company-fields {
+            display: none;
+        }
+
+        h3 {
+            color: #2563eb;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Create Account</h2>
+
+    <p class="error"
+       th:if="${error}"
+       th:text="${error}">
+    </p>
+
+    <form th:action="@{/register}" method="post">
+
+        <input type="text"
+               name="fullName"
+               placeholder="Full Name"
+               required>
+
+        <input type="email"
+               name="email"
+               placeholder="Email Address"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Password"
+               minlength="8"
+               required>
+
+        <select name="role" id="role" required>
+            <option value="">Select Account Type</option>
+            <option value="CANDIDATE">Job Seeker</option>
+            <option value="RECRUITER">Recruiter</option>
+        </select>
+
+        <div class="company-fields" id="companyFields">
+
+            <h3>Company Details</h3>
+
+            <input type="text"
+                   name="companyName"
+                   id="companyName"
+                   placeholder="Company Name">
+
+            <input type="text"
+                   name="industry"
+                   placeholder="Industry">
+
+            <input type="url"
+                   name="website"
+                   placeholder="Company Website">
+
+            <input type="text"
+                   name="companyLocation"
+                   placeholder="Company Location">
+
+            <input type="text"
+                   name="designation"
+                   id="designation"
+                   placeholder="Your Designation">
+
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a th:href="@{/login}">Login</a>
+    </p>
+
+</div>
+
+<script>
+    const roleSelect = document.getElementById("role");
+    const companyFields = document.getElementById("companyFields");
+    const companyName = document.getElementById("companyName");
+    const designation = document.getElementById("designation");
+
+    roleSelect.addEventListener("change", function() {
+
+        if (this.value === "RECRUITER") {
+
+            companyFields.style.display = "block";
+
+            companyName.required = true;
+            designation.required = true;
+
+        } else {
+
+            companyFields.style.display = "none";
+
+            companyName.required = false;
+            designation.required = false;
+        }
+    });
+</script>
+
+</body>
+</html>

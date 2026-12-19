@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile - CareerConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .success {
+            color: green;
+            margin-bottom: 15px;
+        }
+
+        .back {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CareerConnect - My Profile</h2>
+</header>
+
+<div class="container">
+
+    <h2>Candidate Profile</h2>
+
+    <p>
+        Welcome,
+        <strong th:text="${candidateName}"></strong>
+    </p>
+
+    <p th:if="${param.success}" class="success">
+        Profile saved successfully!
+    </p>
+
+  <form th:action="@{/candidate/profile}"
+      th:object="${profile}"
+      method="post"
+      enctype="multipart/form-data">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <label>Phone Number</label>
+        <input type="text" th:field="*{phone}"
+               placeholder="Enter phone number">
+
+        <label>Education</label>
+        <input type="text" th:field="*{education}"
+               placeholder="Example: B.E. Electronics and Communication">
+
+        <label>Skills</label>
+        <textarea th:field="*{skills}"
+                  placeholder="Example: Java, Spring Boot, SQL, HTML, CSS"></textarea>
+
+        <button type="submit">Save Profile</button> 
+        
+        <div>
+    <label>Upload Resume (PDF)</label>
+    <input type="file"
+           name="resumeFile"
+           accept=".pdf,application/pdf">
+</div>  
+
+<div th:if="${profile.resumeName != null}">
+    <p>Uploaded Resume:</p>
+
+    <p th:text="${profile.resumeName}"></p>
+
+    <a th:href="@{/candidate/resume}" class="btn">
+        Download Resume
+    </a>
+</div>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/candidate/dashboard}" class="back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

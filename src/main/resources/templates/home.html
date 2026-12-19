@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>CareerConnect</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6fb;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        .container {
+            width: 84%;
+            margin: 35px auto;
+        }
+
+        .job-card {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .job-card h3 {
+            color: #1d4ed8;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CareerConnect</h1>
+    <p>Find your dream job with smart skill-based recommendations.</p>
+</header>
+
+<div class="container">
+
+    <h2>Latest Job Openings</h2>
+
+    <div th:if="${#lists.isEmpty(jobs)}" class="empty">
+        <p>No jobs available currently.</p>
+    </div>
+
+    <div th:each="job : ${jobs}" class="job-card">
+
+        <h3 th:text="${job.jobTitle}"></h3>
+
+        <p th:text="${job.company.companyName}"></p>
+
+        <p>
+            Location:
+            <span th:text="${job.location}"></span>
+        </p>
+
+        <p>
+            Salary:
+            ₹<span th:text="${job.salary}"></span>
+        </p>
+
+        <p>
+            Experience:
+            <span th:text="${job.experienceRequired}"></span> years
+        </p>
+
+        <span th:text="${job.jobType}"></span>
+
+    </div>
+
+</div>
+
+</body>
+</html>

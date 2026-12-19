@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Applicants - CareerConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #263c63;
+        }
+
+        .job-info,
+        .applicant-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .applicant-card h3 {
+            color: #263c63;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 5px 5px 5px 0;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .back {
+            background: #263c63;
+            margin-bottom: 20px;
+        }
+
+        .update {
+            background: #2563eb;
+        }
+
+        .resume {
+            background: #198754;
+        }
+
+        select {
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .profile-section {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a th:href="@{/recruiter/manage-jobs}" class="btn back">
+        Back to Manage Jobs
+    </a>
+
+    <h2>Applicants</h2>
+
+    <!-- Job Information -->
+    <div class="job-info">
+
+        <h3 th:text="${job.jobTitle}">Job Title</h3>
+
+        <p>
+            <strong>Company:</strong>
+            <span th:text="${job.company.companyName}"></span>
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            <span th:text="${job.location}"></span>
+        </p>
+
+    </div>
+
+    <!-- Empty Message -->
+    <div th:if="${#lists.isEmpty(applications)}" class="empty">
+        <p>No candidates have applied for this job yet.</p>
+    </div>
+
+    <!-- Applicant Cards -->
+    <div th:each="app : ${applications}"
+         class="applicant-card">
+
+        <h3 th:text="${app.user.fullName}">
+            Candidate Name
+        </h3>
+
+        <p>
+            <strong>Email:</strong>
+            <span th:text="${app.user.email}"></span>
+        </p>
+
+        <p>
+            <strong>Applied Date:</strong>
+            <span th:text="${app.appliedAt}"></span>
+        </p>
+
+        <p>
+            <strong>Application Status:</strong>
+            <span class="status"
+                  th:text="${app.applicationStatus}">
+            </span>
+        </p>
+
+        <!-- Candidate Profile -->
+        <div class="profile-section"
+             th:with="profile=${candidateProfiles[app.user.userId]}">
+
+            <h4>Candidate Profile</h4>
+
+            <div th:if="${profile != null}">
+
+                <p>
+                    <strong>Phone:</strong>
+                    <span th:text="${profile.phone}"></span>
+                </p>
+
+                <p>
+                    <strong>Education:</strong>
+                    <span th:text="${profile.education}"></span>
+                </p>
+
+                <p>
+                    <strong>Skills:</strong>
+                    <span th:text="${profile.skills}"></span>
+                </p>
+
+                <a th:if="${profile.resumeName != null
+                           and !#strings.isEmpty(profile.resumeName)}"
+                   th:href="@{/recruiter/resume/{userId}
+                   (userId=${app.user.userId})}"
+                   class="btn resume">
+                    Download Resume
+                </a>
+
+            </div>
+
+            <p th:if="${profile == null}">
+                Profile not completed.
+            </p>
+
+        </div>
+
+        <!-- Update Application Status -->
+        <form th:action="@{/recruiter/application/update-status}"
+              method="post">
+
+            <input type="hidden"
+                   name="applicationId"
+                   th:value="${app.applicationId}">
+
+            <input type="hidden"
+                   name="jobId"
+                   th:value="${job.jobId}">
+
+            <label>
+                <strong>Update Status:</strong>
+            </label>
+
+            <select name="status" required>
+
+                <option value="PENDING"
+                        th:selected="${app.applicationStatus == 'PENDING'}">
+                    Pending
+                </option>
+
+                <option value="SHORTLISTED"
+                        th:selected="${app.applicationStatus == 'SHORTLISTED'}">
+                    Shortlisted
+                </option>
+
+                <option value="ACCEPTED"
+                        th:selected="${app.applicationStatus == 'ACCEPTED'}">
+                    Accepted
+                </option>
+
+                <option value="REJECTED"
+                        th:selected="${app.applicationStatus == 'REJECTED'}">
+                    Rejected
+                </option>
+
+            </select>
+
+            <button type="submit" class="btn update">
+                Update Status
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+

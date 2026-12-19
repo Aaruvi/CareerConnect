@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CareerConnect - Job Details</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        p {
+            line-height: 1.8;
+            color: #475569;
+        }
+
+        .apply-btn {
+            padding: 12px 25px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .description {
+            white-space: pre-line;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 th:text="${job.jobTitle}">Job Title</h2>
+
+    <p>
+        <strong>Company:</strong>
+        <span th:text="${job.company != null ? job.company.companyName : 'Not specified'}"></span>
+    </p>
+
+    <p>
+        <strong>Job ID:</strong>
+        <span th:text="${job.jobId}"></span>
+    </p>
+
+    <p>
+        <strong>Location:</strong>
+        <span th:text="${job.location}"></span>
+    </p>
+
+    <p>
+        <strong>Job Type:</strong>
+        <span th:text="${job.jobType}"></span>
+    </p>
+
+    <p>
+        <strong>Salary:</strong>
+        <span th:text="${job.salary != null ? job.salary : 'Not specified'}"></span>
+    </p>
+
+    <p>
+        <strong>Experience:</strong>
+        <span th:text="${job.experienceRequired != null ? job.experienceRequired + ' years' : 'Not specified'}"></span>
+    </p>
+
+    <p>
+        <strong>Posted Date:</strong>
+        <span th:text="${job.postedAt != null ? #temporals.format(job.postedAt, 'dd-MM-yyyy') : 'Not available'}"></span>
+    </p>
+
+    <p><strong>Description:</strong></p>
+    <p class="description" th:text="${job.description}"></p>
+
+    <form th:action="@{/jobs/apply/{jobId}(jobId=${job.jobId})}"
+          method="post">
+
+        <button type="submit" class="apply-btn">
+            Apply Now
+        </button>
+
+    </form>
+
+    <a class="back" th:href="@{/jobs}">
+        Back to Jobs
+    </a>
+
+</div>
+
+</body>
+</html>
+

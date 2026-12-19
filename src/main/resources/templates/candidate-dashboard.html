@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Candidate Dashboard - CareerConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h2 {
+            color: #2563eb;
+            font-size: 32px;
+        }
+
+        .notifications {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .notification-card {
+            border-left: 5px solid #2563eb;
+            background: #f8fafc;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+
+        .accepted {
+            border-left-color: green;
+        }
+
+        .rejected {
+            border-left-color: red;
+        }
+
+        .status-accepted {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: red;
+            font-weight: bold;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .empty-message {
+            color: #64748b;
+            padding: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CareerConnect - Candidate Dashboard</h2>
+</header>
+
+<div class="container">
+
+    <!-- Welcome Section -->
+    <div class="welcome">
+        <h2>
+            Welcome, <span th:text="${candidateName}"></span>!
+        </h2>
+
+        <p>Manage your job applications and explore new opportunities.</p>
+    </div>
+
+    <!-- Application Statistics -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Applications</h3>
+            <h2 th:text="${totalApplications}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Applications</h3>
+            <h2 th:text="${pendingApplications}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Accepted Applications</h3>
+            <h2 th:text="${acceptedApplications}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Rejected Applications</h3>
+            <h2 th:text="${rejectedApplications}">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Application Notifications -->
+    <div class="notifications">
+
+        <h2>Application Notifications</h2>
+
+        <div th:if="${#lists.isEmpty(notifications)}">
+            <p class="empty-message">
+                No new application notifications.
+            </p>
+        </div>
+
+        <div th:each="app : ${notifications}"
+             class="notification-card"
+             th:classappend="${app.applicationStatus == 'ACCEPTED'} ? ' accepted' : ' rejected'">
+
+            <h3 th:text="${app.job.jobTitle}">
+                Job Title
+            </h3>
+
+            <p>
+                Application Status:
+
+                <strong th:if="${app.applicationStatus == 'ACCEPTED'}"
+                        class="status-accepted">
+                    ACCEPTED
+                </strong>
+
+                <strong th:if="${app.applicationStatus == 'REJECTED'}"
+                        class="status-rejected">
+                    REJECTED
+                </strong>
+            </p>
+
+            <p th:if="${app.applicationStatus == 'ACCEPTED'}">
+                Congratulations! Your application has been accepted.
+            </p>
+
+            <p th:if="${app.applicationStatus == 'REJECTED'}">
+                Your application was not selected for this position.
+                Keep applying for other opportunities.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="buttons">
+
+        <a th:href="@{/jobs}" class="btn">
+            Browse Jobs
+        </a>
+
+        <a th:href="@{/my-applications}" class="btn">
+            My Applications
+        </a>
+
+        <a th:href="@{/candidate/profile}" class="btn">
+            My Profile
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+

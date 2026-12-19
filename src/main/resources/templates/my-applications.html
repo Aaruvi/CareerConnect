@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications - CareerConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h2 {
+            color: #263c63;
+            margin-bottom: 25px;
+        }
+
+        .application-card {
+            background: white;
+            padding: 24px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .application-card h3 {
+            color: #263c63;
+            margin-top: 0;
+        }
+
+        .application-card p {
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .shortlisted {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .accepted {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .rejected {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .back-btn, .browse-btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #263c63;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .browse-btn {
+            background: #2563eb;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a th:href="@{/jobs}" class="back-btn">Back to Jobs</a>
+
+    <h2>My Applications</h2>
+
+    <div th:if="${#lists.isEmpty(applications)}" class="empty">
+        <h3>No Applications Yet</h3>
+        <p>You have not applied for any jobs yet.</p>
+        <a th:href="@{/jobs}" class="browse-btn">Browse Jobs</a>
+    </div>
+
+    <div th:each="app : ${applications}" class="application-card">
+
+        <h3 th:text="${app.job.jobTitle}">Job Title</h3>
+
+        <p>
+            <strong>Company:</strong>
+            <span th:text="${app.job.company.companyName}"></span>
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            <span th:text="${app.job.location}"></span>
+        </p>
+
+        <p>
+            <strong>Job Type:</strong>
+            <span th:text="${app.job.jobType}"></span>
+        </p>
+
+        <p>
+            <strong>Applied Date:</strong>
+            <span th:text="${app.appliedAt != null ? #temporals.format(app.appliedAt, 'dd-MM-yyyy HH:mm') : 'Not available'}"></span>
+        </p>
+
+        <p>
+            <strong>Application Status:</strong>
+
+            <span class="status"
+                  th:classappend="${app.applicationStatus == 'PENDING' ? ' pending' :
+                                   app.applicationStatus == 'SHORTLISTED' ? ' shortlisted' :
+                                   app.applicationStatus == 'ACCEPTED' ? ' accepted' :
+                                   app.applicationStatus == 'REJECTED' ? ' rejected' : ''}"
+                  th:text="${app.applicationStatus}">
+                PENDING
+            </span>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

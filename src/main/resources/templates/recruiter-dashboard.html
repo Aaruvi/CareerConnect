@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Recruiter Dashboard - CareerConnect</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>CareerConnect</h2>
+    <a class="logout" th:href="@{/logout}">Logout</a>
+</header>
+
+<div class="container">
+
+    <h1>Recruiter Dashboard</h1>
+    <p>Welcome! Manage your recruitment activities.</p>
+
+    <div class="cards">
+
+       <div class="card">
+    <h3>Post a Job</h3>
+    <p>Create and publish new job openings.</p>
+    <a th:href="@{/recruiter/post-job}">Post Job</a>
+</div>
+
+        <div class="card">
+            <h3>Manage Jobs</h3>
+            <p>View and manage your job postings.</p>
+             <a th:href="@{/recruiter/manage-jobs}">Manage Jobs</a>
+        </div>
+
+        <div class="card">
+            <h3>Applications</h3>
+            <p>Review candidate applications.</p>
+            <a href="#">View Applications</a>
+        </div>
+
+        <div class="card">
+            <h3>Company Profile</h3>
+            <p>Manage your company information.</p>
+            <a href="#">View Profile</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Jobs - CareerConnect</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .job-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .job-card h3 {
+            color: #2563eb;
+        }
+
+        .details {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .status {
+            font-weight: bold;
+            color: green;
+        }
+
+        .back-btn, .post-btn {
+            display: inline-block;
+            padding: 10px 18px;
+            margin: 10px 5px 15px 0;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Manage Your Job Postings</h2>
+
+    <a th:href="@{/dashboard}" class="back-btn">Back to Dashboard</a>
+
+    <a th:href="@{/recruiter/post-job}" class="post-btn">Post New Job</a>
+
+    <div th:if="${#lists.isEmpty(jobs)}" class="empty">
+        <h3>No Jobs Posted Yet</h3>
+        <p>You have not posted any jobs.</p>
+    </div>
+
+    <div th:each="job : ${jobs}" class="job-card">
+
+        <h3 th:text="${job.jobTitle}">Job Title</h3>
+
+        <div class="details">
+            <p>
+                <strong>Company:</strong>
+                <span th:text="${job.company.companyName}"></span>
+            </p>
+
+            <p>
+                <strong>Location:</strong>
+                <span th:text="${job.location}"></span>
+            </p>
+
+            <p>
+                <strong>Job Type:</strong>
+                <span th:text="${job.jobType}"></span>
+            </p>
+
+            <p>
+                <strong>Salary:</strong>
+                <span th:text="${job.salary}"></span>
+            </p>
+
+            <p>
+                <strong>Experience Required:</strong>
+                <span th:text="${job.experienceRequired}"></span> years
+            </p>
+
+            <p>
+                <strong>Posted Date:</strong>
+                <span th:text="${job.postedAt}"></span>
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="status" th:text="${job.status}"></span>
+            </p>
+        </div>
+
+        <a th:href="@{/recruiter/applicants/{jobId}(jobId=${job.jobId})}">
+            View Applicants
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

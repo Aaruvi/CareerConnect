@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Post a Job - CareerConnect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #172554;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 22px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .success { color: green; }
+        .error { color: red; }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Post a New Job</h2>  
+    
+    <p th:if="${param.success}" style="color:green;">
+    Job posted successfully!
+</p>
+
+    <p class="success" th:if="${success}" th:text="${success}"></p>
+    <p class="error" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/recruiter/post-job}" method="post">
+
+        <label>Job Title</label>
+        <input type="text" name="jobTitle" required
+               placeholder="Example: Java Developer">
+
+        <label>Job Description</label>
+        <textarea name="description" rows="5" required
+                  placeholder="Enter job responsibilities and requirements"></textarea>
+
+        <label>Location</label>
+        <input type="text" name="location" required
+               placeholder="Example: Chennai">
+
+        <label>Job Type</label>
+        <select name="jobType" required>
+            <option value="">Select Job Type</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Internship">Internship</option>
+            <option value="Contract">Contract</option>
+        </select>
+
+        <label>Salary</label>
+        <input type="number" name="salary" min="0" step="0.01"
+               required placeholder="Example: 25000">
+
+        <label>Experience Required (Years)</label>
+        <input type="number" name="experienceRequired"
+               min="0" required placeholder="Example: 0">
+
+        <button type="submit">Publish Job</button>
+
+    </form>
+
+    <a th:href="@{/dashboard}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
+
